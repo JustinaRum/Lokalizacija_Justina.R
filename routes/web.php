@@ -1,0 +1,25 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CarController;
+
+Route::get('/cars', [CarController::class, 'index']);
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/cars', [CarController::class, 'index']);
+});
+
+Route::get('/language/{locale}', function ($locale) {
+    if (in_array($locale, ['lt', 'en'])) {
+        session(['locale' => $locale]);
+    }
+
+    return redirect()->back();
+})->name('language.switch');
+
+require __DIR__.'/auth.php';
